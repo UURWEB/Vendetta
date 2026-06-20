@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vendetta Co. is a publicly traded U.U.R. holding company with interests in banking, real estate, hospitality, entertainment, mining, industry, food, and maritime transport.">
+  <meta name="theme-color" content="#17001f">
+  <title>Vendetta Co. | Public Company of the U.U.R.</title>
+  <style>
+    :root {
+      --black: #08070a;
+      --ink: #120f15;
+      --purple-deep: #21002c;
+      --purple: #5a0c70;
+      --purple-bright: #8b2aa8;
+      --purple-pale: #eadcf0;
+      --white: #ffffff;
+      --off-white: #f6f3f7;
+      --gray: #a8a2ac;
+      --line: rgba(255,255,255,.14);
+      --shadow: 0 26px 70px rgba(0,0,0,.28);
+      --radius: 20px;
+      --max: 1220px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--off-white);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    body.menu-open { overflow: hidden; }
+    img { display: block; width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(calc(100% - 40px), var(--max)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      color: var(--purple-bright);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 34px; height: 2px; background: currentColor; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { line-height: 1.04; }
+    h1 { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(3.3rem, 8vw, 7.8rem); letter-spacing: -.055em; }
+    h2 { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(2.3rem, 5vw, 4.7rem); letter-spacing: -.04em; }
+    h3 { font-size: 1.35rem; }
+    .section { padding: 105px 0; }
+    .section-intro { display: grid; grid-template-columns: 1.15fr .85fr; gap: 60px; align-items: end; margin-bottom: 48px; }
+    .section-intro p { margin: 0; color: #5f5963; font-size: 1.05rem; }
+
+    /* Header */
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 100;
+      transition: background .25s ease, box-shadow .25s ease;
+    }
+    .site-header.scrolled { background: rgba(8,7,10,.94); backdrop-filter: blur(12px); box-shadow: 0 10px 34px rgba(0,0,0,.22); }
+    .nav {
+      min-height: 86px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 13px; color: var(--white); font-weight: 800; letter-spacing: .06em; }
+    .brand-mark { width: 48px; height: 48px; padding: 5px; background: var(--white); border-radius: 8px; overflow: hidden; }
+    .brand-mark img { height: 100%; object-fit: contain; }
+    .brand-text small { display: block; color: #c9bdcd; font-size: .65rem; letter-spacing: .16em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: #efe9f1; font-size: .86rem; font-weight: 700; }
+    .nav-links a { position: relative; }
+    .nav-links a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -8px; height: 2px; background: var(--purple-bright); transition: right .2s ease; }
+    .nav-links a:hover::after { right: 0; }
+    .nav-cta { padding: 12px 18px; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; }
+    .nav-toggle { display: none; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.28); background: transparent; color: white; border-radius: 8px; cursor: pointer; }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-end;
+      position: relative;
+      color: var(--white);
+      background: linear-gradient(90deg, rgba(5,3,7,.96) 0%, rgba(12,4,16,.82) 42%, rgba(10,4,13,.28) 72%), url('assets/merald-tower.webp') center/cover no-repeat;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 75% 30%, rgba(139,42,168,.2), transparent 38%), linear-gradient(0deg, rgba(8,7,10,.72), transparent 45%);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 560px;
+      height: 560px;
+      right: -240px;
+      top: -140px;
+      border: 80px solid rgba(255,255,255,.055);
+      transform: rotate(35deg);
+    }
+    .hero-inner { position: relative; z-index: 1; padding: 180px 0 76px; width: 100%; }
+    .hero-copy { max-width: 850px; }
+    .hero h1 span { color: #dba9e7; }
+    .hero-copy > p { max-width: 720px; color: #d7ceda; font-size: clamp(1rem, 2vw, 1.22rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 22px; border-radius: 999px; font-weight: 800; transition: transform .2s ease, background .2s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { color: var(--white); background: linear-gradient(135deg, var(--purple), var(--purple-bright)); box-shadow: 0 13px 34px rgba(91,12,112,.35); }
+    .btn-secondary { color: var(--white); border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.07); }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1px; max-width: 920px; margin-top: 68px; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.18); }
+    .hero-stat { padding: 24px; background: rgba(11,6,14,.7); backdrop-filter: blur(10px); }
+    .hero-stat strong { display: block; font-family: Georgia, serif; font-size: clamp(1.8rem, 4vw, 3rem); }
+    .hero-stat span { color: #cfc4d2; font-size: .77rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: .92fr 1.08fr; gap: 56px; align-items: center; }
+    .about-card { position: relative; min-height: 620px; overflow: hidden; border-radius: var(--radius); box-shadow: var(--shadow); }
+    .about-card img { height: 100%; min-height: 620px; object-fit: cover; }
+    .about-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,7,10,.62), transparent 48%); }
+    .about-card figcaption { position: absolute; z-index: 1; left: 28px; right: 28px; bottom: 24px; color: white; font-weight: 700; }
+    .about-copy p { color: #5c5660; font-size: 1.04rem; }
+    .principles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 34px; }
+    .principle { padding: 23px; border: 1px solid #ddd5e0; background: white; border-radius: 14px; }
+    .principle b { display: block; margin-bottom: 5px; color: var(--purple); }
+    .principle span { color: #6b646f; font-size: .9rem; }
+
+    /* Investor strip */
+    .investor-strip { color: white; background: linear-gradient(135deg, var(--black), var(--purple-deep)); }
+    .investor-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+    .investor-copy p { color: #c9bdcc; }
+    .market-panel { padding: 34px; border: 1px solid var(--line); background: rgba(255,255,255,.055); border-radius: var(--radius); }
+    .market-row { display: flex; justify-content: space-between; gap: 30px; padding: 17px 0; border-bottom: 1px solid var(--line); }
+    .market-row:last-child { border: 0; }
+    .market-row span { color: #beb2c1; }
+    .market-row strong { text-align: right; }
+
+    /* Holdings */
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+    .filter-btn { padding: 10px 15px; border: 1px solid #d6ced8; color: #403946; background: white; border-radius: 999px; cursor: pointer; font-weight: 700; }
+    .filter-btn.active, .filter-btn:hover { color: white; border-color: var(--purple); background: var(--purple); }
+    .holdings-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
+    .holding-card { min-height: 260px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; background: white; border: 1px solid #ddd5e0; border-radius: 16px; transition: transform .2s ease, box-shadow .2s ease; }
+    .holding-card:hover { transform: translateY(-5px); box-shadow: 0 18px 45px rgba(31,0,41,.12); }
+    .holding-card.is-hidden { display: none; }
+    .holding-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+    .holding-index { color: #b39fba; font-family: Georgia, serif; font-size: 1.2rem; }
+    .sector { color: var(--purple-bright); font-size: .68rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .holding-card h3 { margin: 28px 0 12px; font-family: Georgia, serif; font-size: 1.55rem; }
+    .holding-card p { margin-bottom: 0; color: #69616c; font-size: .92rem; }
+    .stake-badge { display: inline-flex; align-self: flex-start; margin-top: 20px; padding: 7px 10px; color: white; background: var(--purple); border-radius: 999px; font-size: .76rem; font-weight: 800; }
+
+    /* Features */
+    .feature-dark { color: white; background: var(--black); }
+    .feature-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 22px; }
+    .feature-image { position: relative; min-height: 610px; overflow: hidden; border-radius: var(--radius); }
+    .feature-image img { height: 100%; min-height: 610px; object-fit: cover; }
+    .feature-image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,7,10,.76), transparent 50%); }
+    .feature-caption { position: absolute; z-index: 1; left: 28px; right: 28px; bottom: 28px; }
+    .feature-caption span { color: #d9a8e3; font-size: .72rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .feature-caption h3 { margin: 8px 0 0; font-family: Georgia, serif; font-size: 2.3rem; }
+    .feature-side { display: grid; gap: 22px; }
+    .feature-small { position: relative; min-height: 294px; overflow: hidden; border-radius: var(--radius); }
+    .feature-small img { height: 100%; min-height: 294px; object-fit: cover; }
+    .feature-small::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,7,10,.75), transparent 58%); }
+    .feature-small .feature-caption h3 { font-size: 1.65rem; }
+
+    /* Strategy */
+    .strategy-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .strategy-card { padding: 30px; border-top: 4px solid var(--purple); background: white; box-shadow: 0 15px 40px rgba(30,10,36,.07); }
+    .strategy-card h3 { font-family: Georgia, serif; }
+    .strategy-card p { margin-bottom: 0; color: #68606b; }
+
+    /* Gallery */
+    .gallery { display: grid; grid-template-columns: 1.2fr .8fr .8fr; grid-auto-rows: 270px; gap: 14px; }
+    .gallery button { position: relative; padding: 0; border: 0; cursor: zoom-in; overflow: hidden; background: #ddd; border-radius: 14px; }
+    .gallery button:first-child { grid-row: span 2; }
+    .gallery img { height: 100%; object-fit: cover; transition: transform .35s ease; }
+    .gallery button:hover img { transform: scale(1.035); }
+    .gallery span { position: absolute; left: 18px; bottom: 15px; color: white; padding: 7px 10px; background: rgba(8,7,10,.72); border-radius: 999px; font-size: .75rem; font-weight: 700; }
+
+    /* CTA/Footer */
+    .closing { color: white; text-align: center; background: linear-gradient(135deg, #190020, #650d79); }
+    .closing p { max-width: 740px; margin: 0 auto 28px; color: #d9cedc; }
+    .footer { padding: 48px 0 28px; color: #bfb5c2; background: #070608; }
+    .footer-grid { display: grid; grid-template-columns: 1.2fr .8fr .8fr; gap: 40px; }
+    .footer h3 { color: white; font-family: Georgia, serif; }
+    .footer a { display: block; margin: 8px 0; }
+    .footer-bottom { margin-top: 35px; padding-top: 22px; display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid rgba(255,255,255,.1); font-size: .82rem; }
+
+    /* Lightbox + animation */
+    .lightbox { position: fixed; inset: 0; z-index: 300; display: none; place-items: center; padding: 30px; background: rgba(5,4,6,.94); }
+    .lightbox.open { display: grid; }
+    .lightbox img { max-width: min(1200px, 94vw); max-height: 86vh; object-fit: contain; }
+    .lightbox-close { position: fixed; top: 22px; right: 22px; width: 48px; height: 48px; color: white; border: 1px solid rgba(255,255,255,.3); border-radius: 50%; background: rgba(255,255,255,.08); cursor: pointer; font-size: 1.4rem; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 980px) {
+      .nav-toggle { display: inline-grid; place-items: center; }
+      .nav-links { position: fixed; inset: 86px 0 auto; display: none; padding: 28px 20px 34px; flex-direction: column; align-items: flex-start; background: rgba(8,7,10,.98); }
+      .nav-links.open { display: flex; }
+      .nav-cta { width: 100%; text-align: center; }
+      .section-intro, .about-grid, .investor-layout, .feature-grid { grid-template-columns: 1fr; }
+      .holdings-grid { grid-template-columns: repeat(2, 1fr); }
+      .strategy-grid { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: 1fr 1fr; }
+      .gallery button:first-child { grid-row: span 1; grid-column: span 2; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .container { width: min(calc(100% - 28px), var(--max)); }
+      .section { padding: 78px 0; }
+      .hero-inner { padding-top: 145px; }
+      .hero-stats { grid-template-columns: 1fr; }
+      .hero-stat { padding: 17px 20px; }
+      .principles, .holdings-grid, .gallery, .footer-grid { grid-template-columns: 1fr; }
+      .gallery button:first-child { grid-column: auto; }
+      .about-card, .about-card img, .feature-image, .feature-image img { min-height: 430px; }
+      .market-row { flex-direction: column; gap: 4px; }
+      .market-row strong { text-align: left; }
+      .footer-bottom { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Vendetta Co. home">
+        <span class="brand-mark"><img src="assets/vendetta-logo.webp" alt="Vendetta Co. logo"></span>
+        <span class="brand-text">Vendetta Co.<small>Public Company · U.U.R.</small></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="#company">Company</a>
+        <a href="#investors">Investors</a>
+        <a href="#holdings">Holdings</a>
+        <a href="#portfolio">Portfolio</a>
+        <a class="nav-cta" href="#contact">Corporate Information</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy reveal">
+          <div class="eyebrow" style="color:#dba9e7">A diversified public company</div>
+          <h1>Value built across the <span>Union.</span></h1>
+          <p>Vendetta Co. is a publicly traded U.U.R. holding company connecting finance, property, hospitality, entertainment, industry, food, and maritime investment through one disciplined portfolio.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#holdings">Explore Holdings</a>
+            <a class="btn btn-secondary" href="#investors">Investor Overview</a>
+          </div>
+        </div>
+        <div class="hero-stats reveal">
+          <div class="hero-stat"><strong>100M+</strong><span>Approximate market value</span></div>
+          <div class="hero-stat"><strong>Public</strong><span>U.U.R. traded company</span></div>
+          <div class="hero-stat"><strong>45%</strong><span>Ocean Star Line stake</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="company">
+      <div class="container about-grid">
+        <figure class="about-card reveal">
+          <img src="assets/vendetta-property.webp" alt="Vendetta Co. urban property in Central City">
+          <figcaption>Vendetta urban property portfolio · Central City</figcaption>
+        </figure>
+        <div class="about-copy reveal">
+          <div class="eyebrow">The company</div>
+          <h2>A portfolio designed to endure.</h2>
+          <p>Vendetta Co. manages a broad collection of operating companies, strategic investments, real estate, consumer brands, and leisure destinations. Its public-company structure gives shareholders access to a business built across several of the U.U.R.’s most important economic sectors.</p>
+          <p>The company combines long-term ownership with active operating oversight, allowing established businesses to retain their identities while benefiting from shared capital, property, logistics, and corporate administration.</p>
+          <div class="principles">
+            <div class="principle"><b>Diversified ownership</b><span>Multiple sectors reduce dependence on any single market.</span></div>
+            <div class="principle"><b>Long-term assets</b><span>Property, banking, hospitality, industry, and maritime interests.</span></div>
+            <div class="principle"><b>Operating discipline</b><span>Independent brands supported by a central corporate structure.</span></div>
+            <div class="principle"><b>Shareholder focus</b><span>Growth, resilience, and responsible value creation.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section investor-strip" id="investors">
+      <div class="container investor-layout">
+        <div class="investor-copy reveal">
+          <div class="eyebrow" style="color:#dba9e7">Investor overview</div>
+          <h2>Publicly traded. Broadly invested.</h2>
+          <p>Vendetta Co. is valued at approximately 100 million U.U.R. Emeruls or more. Its market position reflects a portfolio extending from MERALD Banking and major property holdings to hospitality, mining, entertainment, consumer brands, and a significant maritime stake.</p>
+          <p>The company’s strategy is centered on durable assets, independent revenue streams, and continued expansion across the Union.</p>
+        </div>
+        <div class="market-panel reveal">
+          <div class="market-row"><span>Company type</span><strong>Publicly traded holding company</strong></div>
+          <div class="market-row"><span>Approximate value</span><strong>100M+ U.U.R. Emeruls</strong></div>
+          <div class="market-row"><span>Primary markets</span><strong>Finance, property, leisure, industry</strong></div>
+          <div class="market-row"><span>Maritime interest</span><strong>45% of Ocean Star Line</strong></div>
+          <div class="market-row"><span>Portfolio reach</span><strong>Union-wide</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="holdings">
+      <div class="container">
+        <div class="section-intro reveal">
+          <div><div class="eyebrow">Core holdings</div><h2>Companies, properties, and strategic interests.</h2></div>
+          <p>Each business operates with its own identity while contributing to Vendetta Co.’s wider financial and operating network.</p>
+        </div>
+        <div class="filters reveal" aria-label="Filter holdings">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="finance">Finance</button>
+          <button class="filter-btn" data-filter="property">Property</button>
+          <button class="filter-btn" data-filter="leisure">Leisure</button>
+          <button class="filter-btn" data-filter="industry">Industry</button>
+          <button class="filter-btn" data-filter="consumer">Consumer</button>
+          <button class="filter-btn" data-filter="maritime">Maritime</button>
+        </div>
+        <div class="holdings-grid">
+          <article class="holding-card reveal" data-category="finance"><div><div class="holding-top"><span class="sector">Finance</span><span class="holding-index">01</span></div><h3>MERALD Banking</h3><p>A Vendetta banking institution serving personal, commercial, and intercompany financial needs.</p></div></article>
+          <article class="holding-card reveal" data-category="leisure"><div><div class="holding-top"><span class="sector">Leisure & hospitality</span><span class="holding-index">02</span></div><h3>Poseidon Club and Island</h3><p>A destination property combining private-club service, island hospitality, and waterfront leisure.</p></div></article>
+          <article class="holding-card reveal" data-category="industry"><div><div class="holding-top"><span class="sector">Construction & enterprise</span><span class="holding-index">03</span></div><h3>R&amp;T InCorp-R</h3><p>A corporate operating interest supporting development, construction, and wider enterprise activity.</p></div></article>
+          <article class="holding-card reveal" data-category="industry"><div><div class="holding-top"><span class="sector">Mining</span><span class="holding-index">04</span></div><h3>E&amp;M Mining Co.</h3><p>An industrial holding focused on resource extraction and the supply of essential materials.</p></div></article>
+          <article class="holding-card reveal" data-category="leisure"><div><div class="holding-top"><span class="sector">Entertainment</span><span class="holding-index">05</span></div><h3>Obsidian Entertainment Club</h3><p>A premium nightlife and live-entertainment venue within the Vendetta leisure portfolio.</p></div></article>
+          <article class="holding-card reveal" data-category="consumer"><div><div class="holding-top"><span class="sector">Food & retail</span><span class="holding-index">06</span></div><h3>BigBird's Cookie Kingdom</h3><p>A consumer food brand centered on baked goods, retail locations, and recognizable hospitality.</p></div></article>
+          <article class="holding-card reveal" data-category="property"><div><div class="holding-top"><span class="sector">Real estate</span><span class="holding-index">07</span></div><h3>Grand Villa Co.</h3><p>A property and residential holding focused on high-quality living and destination estates.</p></div></article>
+          <article class="holding-card reveal" data-category="consumer"><div><div class="holding-top"><span class="sector">Agriculture & commerce</span><span class="holding-index">08</span></div><h3>W&amp;F Co.</h3><p>A commercial operating company within Vendetta Co.’s diversified consumer and land portfolio.</p></div></article>
+          <article class="holding-card reveal" data-category="leisure"><div><div class="holding-top"><span class="sector">Hospitality</span><span class="holding-index">09</span></div><h3>Hotel Beachwood</h3><p>A hotel property serving business, leisure, and long-stay guests in the Beachwood market.</p></div></article>
+          <article class="holding-card reveal" data-category="maritime"><div><div class="holding-top"><span class="sector">Maritime</span><span class="holding-index">10</span></div><h3>Ocean Star Line</h3><p>A major maritime investment connecting Vendetta Co. to passenger travel and ocean transport.</p><span class="stake-badge">45% ownership</span></div></article>
+          <article class="holding-card reveal" data-category="property"><div><div class="holding-top"><span class="sector">Residential property</span><span class="holding-index">11</span></div><h3>River Lofts</h3><p>An urban residential property brand offering modern apartments and managed city living.</p></div></article>
+          <article class="holding-card reveal" data-category="industry"><div><div class="holding-top"><span class="sector">Industry</span><span class="holding-index">12</span></div><h3>Horizen Industries</h3><p>An industrial and commercial enterprise supporting the wider Vendetta operating portfolio.</p></div></article>
+          <article class="holding-card reveal" data-category="all"><div><div class="holding-top"><span class="sector">Additional portfolio</span><span class="holding-index">+</span></div><h3>And more</h3><p>Vendetta Co. continues to maintain additional companies, assets, and investments across the U.U.R.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section feature-dark" id="portfolio">
+      <div class="container">
+        <div class="section-intro reveal">
+          <div><div class="eyebrow" style="color:#dba9e7">Portfolio in view</div><h2>Finance, destinations, and entertainment.</h2></div>
+          <p style="color:#bfb3c2">Flagship assets demonstrate the range of Vendetta Co.’s operating reach.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-image reveal">
+            <img src="assets/merald-tower.webp" alt="MERALD Banking tower in Central City">
+            <div class="feature-caption"><span>Financial services</span><h3>MERALD Banking</h3></div>
+          </article>
+          <div class="feature-side">
+            <article class="feature-small reveal">
+              <img src="assets/poseidon-club.webp" alt="Poseidon Club building">
+              <div class="feature-caption"><span>Private leisure</span><h3>Poseidon Club</h3></div>
+            </article>
+            <article class="feature-small reveal">
+              <img src="assets/obsidian-club.webp" alt="Interior of Obsidian Entertainment Club">
+              <div class="feature-caption"><span>Nightlife & events</span><h3>Obsidian Entertainment Club</h3></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-intro reveal">
+          <div><div class="eyebrow">Corporate strategy</div><h2>One company. Multiple engines of value.</h2></div>
+          <p>Vendetta Co. balances operating income, asset ownership, and strategic stakes to support long-term public-company growth.</p>
+        </div>
+        <div class="strategy-grid">
+          <article class="strategy-card reveal"><h3>Own durable assets</h3><p>Property, hospitality, banking, and industrial holdings provide a foundation designed for lasting value.</p></article>
+          <article class="strategy-card reveal"><h3>Grow independent brands</h3><p>Portfolio companies retain distinct identities while drawing on shared capital and corporate support.</p></article>
+          <article class="strategy-card reveal"><h3>Expand selectively</h3><p>New investment is directed toward businesses and land that strengthen the portfolio’s overall balance.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-intro reveal">
+          <div><div class="eyebrow">Company gallery</div><h2>Across the Vendetta portfolio.</h2></div>
+          <p>Selected properties and destinations associated with Vendetta Co.</p>
+        </div>
+        <div class="gallery">
+          <button class="reveal" data-full="assets/poseidon-island.webp"><img src="assets/poseidon-island.webp" alt="Poseidon Island destination"><span>Poseidon Island</span></button>
+          <button class="reveal" data-full="assets/merald-tower.webp"><img src="assets/merald-tower.webp" alt="MERALD Banking tower"><span>MERALD Banking</span></button>
+          <button class="reveal" data-full="assets/poseidon-club.webp"><img src="assets/poseidon-club.webp" alt="Poseidon Club exterior"><span>Poseidon Club</span></button>
+          <button class="reveal" data-full="assets/obsidian-club.webp"><img src="assets/obsidian-club.webp" alt="Obsidian Entertainment Club interior"><span>Obsidian Club</span></button>
+          <button class="reveal" data-full="assets/vendetta-property.webp"><img src="assets/vendetta-property.webp" alt="Vendetta urban property"><span>Urban property</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section closing" id="contact">
+      <div class="container reveal">
+        <div class="eyebrow" style="color:#e4b7ed">Vendetta Co.</div>
+        <h2>Built for the next chapter of the U.U.R. economy.</h2>
+        <p>A publicly traded company with approximately 100M+ in value, a diverse operating portfolio, and investments reaching across the Union.</p>
+        <a class="btn btn-secondary" href="#top">Return to Top</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><h3>Vendetta Co.</h3><p>A publicly traded U.U.R. holding company with interests in finance, property, leisure, industry, consumer business, and maritime transport.</p></div>
+        <div><h3>Company</h3><a href="#company">About</a><a href="#investors">Investors</a><a href="#holdings">Holdings</a></div>
+        <div><h3>Portfolio</h3><a href="#portfolio">Featured assets</a><a href="#holdings">Operating companies</a><a href="#contact">Corporate information</a></div>
+      </div>
+      <div class="footer-bottom"><span>© Vendetta Co. All rights reserved.</span><span>Public Company · Union of the United Republics</span></div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close image">×</button>
+    <img id="lightboxImage" alt="Expanded portfolio image">
+  </div>
+
+  <script>
+    const header = document.getElementById('siteHeader');
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    const updateHeader = () => header.classList.toggle('scrolled', window.scrollY > 20);
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
+
+    navToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(open));
+      navToggle.textContent = open ? '×' : '☰';
+      document.body.classList.toggle('menu-open', open);
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.textContent = '☰';
+      document.body.classList.remove('menu-open');
+    }));
+
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const holdingCards = document.querySelectorAll('.holding-card');
+    filterButtons.forEach(button => button.addEventListener('click', () => {
+      filterButtons.forEach(btn => btn.classList.remove('active'));
+      button.classList.add('active');
+      const filter = button.dataset.filter;
+      holdingCards.forEach(card => {
+        const category = card.dataset.category;
+        card.classList.toggle('is-hidden', filter !== 'all' && category !== filter && category !== 'all');
+      });
+    }));
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const closeLightbox = () => {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    };
+    document.querySelectorAll('[data-full]').forEach(button => button.addEventListener('click', () => {
+      lightboxImage.src = button.dataset.full;
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }));
+    document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
+</body>
+</html>
